@@ -4,8 +4,8 @@
 **Tollgate.** `docs/tollgate/2026-12-21-tollgate.md`: 0 inputs clear; stack checks for 2 pending. Model routing requested gpt-6.2-astra/xhigh, not independently verified.
 **Goal.** A genuinely runnable, private Stellar-native prototype, without chain writes or live event entry.
 **Strategy decisions.** Open competition, no sponsor track invented. Safe-feasible for private testable demo. Reuse matched pack, dated Dec 16, under seven days old; new project, no source from earlier projects. No video or gate-concierge outward actions under user-approved private build fallback; this is not permission to distribute.
-**Step status.** 0a reused: `docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md` exists and published criteria match captured rules. Prior competition is incomplete (builds are private); pack has unresolved version and address gaps. 0: independent final re-audit PASS for the private substitute after one correction round; original/public on-chain gate NOT MET. 1: active private architect re-audit; 2: pending. 2.5 and 3 excluded (private only).
-**Next action.** Complete the private architectural conformance re-audit; start orchestration only once the hub verifies the final Step 1 bundle.
+**Step status.** 0a reused: `docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md` exists and published criteria match captured rules. Prior competition is incomplete (builds are private); pack has unresolved version and address gaps. 0: independent final re-audit PASS for the private substitute after one correction round; original/public on-chain gate NOT MET. 1: independent private architecture re-audit PASS; 2: pending. 2.5 and 3 excluded (private only).
+**Next action.** Start Step 2 only from the hub-verified Step 1 bundle: perform private preflight inventory and stack probes, read the manifest, dispatch tested tasks, and re-run their gates.
 **Open blockers.** No portal account, live chain, paid resources, or source-publication permission is assumed by this fallback.
 ## Decisions
 - Reuse the supplied same-event pack: compare the archive's dated directory to its event.md and INDEX.md. Do not recrawl the event.
@@ -15,7 +15,7 @@
 - Upload, repo visibility, submitted entry, new chain activity: excluded, not approved or attempted. No .env.
 ## Timing
 - Episode 1: private project opened 2026-12-21 19:56 UTC. Reused pack and locked the private scope before idea work. Worker start and stop stamps and audit close appear below.
-- Step 1, first seat: approximately 20:08:53Z to 20:11:30Z (2m37s, boundary approximate). Design approved 20:09:44Z; written spec commit 20:10:22Z. Interrupted; 20:11:30Z–~20:14:50Z not charged. Recovery architect active from ~20:14:50Z; written review approved 20:16:16Z after one narrow repair; initial plan reviewed 20:18:22Z, manifest at 20:18:57Z. Initial conformance audit at 20:20:56Z, one bounded correction and re-review. No owner waits. Final time follows at close.
+- Step 1, first seat: approximately 20:08:53Z to 20:11:30Z (2m37s, boundary approximate). Design approved 20:09:44Z; written spec commit 20:10:22Z. Interrupted; 20:11:30Z–~20:14:50Z not charged. Recovery architect active from ~20:14:50Z; written review approved 20:16:16Z after one narrow repair; initial plan reviewed 20:18:22Z, manifest at 20:18:57Z. Initial conformance audit at 20:20:56Z, one bounded correction and re-review. No owner waits. Final re-audit closed 2026-12-21T20:22:40+00:00; recovery interval 7m50s, Step 1 active approximately 10m27s, project total approximately 21m17s including Step 0 10m50s, well under 3h. Interruption idle gap not charged.
 ## Step 0 source receipt
 Attached kit SHA 078fe5210408eec74dc3e538accedeb1aca71a431106fc46a57fb4318461ddb8. Selected kit files checked against exact unzipped bytes:
 b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
@@ -124,3 +124,6 @@ af0149fe65264bafe3447c5590f15f4fcee4cc49131fbd7bbc0dd85b5b925538  plan-review.md
 f5d6debb6063e72a3503761369ddcff89a3a83c08d8c9a20c01aaf8e1a140058  plan-review-fix.md
 c2c00cfd01aeaadfd1bf2d744fc38e18bf05219961dfb53ca572b271bb790506  plan-fix-gates.log
 7f0a7966e35fc01b6ed4c4ab101e0621fbf0048d3c724c74fe7ab94c7760ba16  manifest-validation-fix.log
+
+### Step 1 final private conformance verdict
+Fresh independent auditor returned **PASS for private Step 1 only** against corrected main 0692c1d after one bounded correction round; detached final verdict arch-audit.md SHA256 42345ff94adae5a135ce1f091156dea0d3241493d3b4e391700bc39bbcf5c63c. Source, task gates and manifest were unchanged after the audit. Local bundle with full history is the authorized fallback, not a remote push. No product code is claimed at this stage. Step 2 next: inventory all gate classes locally without external actions, probe Node and Git and applicable JS row, execute reviewed tasks. External publication, fresh project on-chain evidence, demographic/rights assertions, filming or submission remain excluded and incomplete.
