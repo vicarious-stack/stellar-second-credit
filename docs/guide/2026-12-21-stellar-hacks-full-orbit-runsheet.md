@@ -289,3 +289,40 @@ bc2d561d94a72788690a0650756c0b2b7205a4820f4cab9e2e90880c9e8c9dae  clean-qa/repea
 f60a48c7c0d2ff48f60ac154be2fd6bf4df92659b2135bc39a070adc9bd4e8ca  clean-qa/summary.txt
 ```
 Private gate tail: none blocks this offline tool. Wallet, faucet, signup, deploy/network, recording, release, verified participant identity and filing not performed or authorized. No contract or project transaction, no demo-video URL, no submission confirmation. No further outward action. Independent end-of-step audit pending; neither public-compliant nor submitted.
+
+### Step 2 stage receipt checklist (first conformance correction)
+Each checked row identifies real evidence or records why an explicitly conditional operation was not performed. The verbatim lists above are retained.
+
+#### Orchestrator (in source order)
+- [x] **What this is** — Applied the native orchestrator/worker split in `orchestrator/SKILL.md:16–37`; the committed task DAG and five detached worker patches are the record. Autonomous review; no kernel or external pool.
+- [x] **Boot (before any task)** — `orchestrator/SKILL.md:39–81`. Local `main` and verified Step 1 bundle at `1ec00634ed5d` substituted for a remote according to the private contract. Loaded `docs/superpowers/manifest.json`, checked dependencies/provided signatures and plan buildability, ran Node/npm/Git/ESM gates; `docs/tollgate/2026-12-21-tollgate.md` holds exact output. The two concurrently dispatched executor tasks were independent. Routing settings are tracked above and in the correction receipt below.
+- [x] **The build loop** — `orchestrator/SKILL.md:83–132`. For all five tasks the recorded DAG order, content-based five-flag gate review, §3 executor prompts, patch/RESULT evidence, independently read literal lead gate output, scoped staged diffs, exact subject and clean checkpoint are in the five numbered build-loop receipts and sealed bundles identified above.
+- [x] **When a task fails (you are the mastermind now)** — Applicability checked against `orchestrator/SKILL.md:134–156`. No failed prescribed green gate, flaky execution, failed implementation, plan bug or human-blocked task; expected TDD red gates are not failure handling. Post-audit process correction repeated task 5 in a fresh pinned seat without any product or test modification.
+- [x] **Mid-build regeneration** — Not applicable under `orchestrator/SKILL.md:158–164` (conditional on the architect regenerating the plan). The reviewed plan, task graph and every gate are byte-identical to the Step 1 handoff. No task invalidation.
+- [x] **When the build is green (the hand-off you owe the user)** — `orchestrator/SKILL.md:165–180` and `guide/SKILL.md:191–223`. Test outputs, real run commands and exit codes, approved repo paths, clean local bundle and human-gated tail are recorded above. The bundle is the verified transport for this explicitly locked private run, not a claimed push. Neither optional post-build seat applies in the private contract; no recording, hosting, signup, deploy or submit.
+- [x] **Parallelism (optional)** — `orchestrator/SKILL.md:182–188`. Reproducible checkouts of identical preflight `61a0d964` for disjoint no-dependency tasks 1 and 3. Integration serialized on `main`; tasks 2, 4, 5 followed their real dependencies.
+- [x] **What you do NOT need in this mode** — `orchestrator/SKILL.md:190–200`. No external kernel, provider pin, account rotation, or unattended additional route; local Git + the native worker-capable harness.
+- [x] **Boundaries** — `orchestrator/SKILL.md:201–211`. Workers authored functional files and tests; lead only checked scopes, proved gates, integrated and documented. Private exception is a transport/scope limitation, not permission for secrets or gated acts. None authorized or performed.
+
+#### Gate-concierge preflight (before Boot, in source order)
+- [x] **Stage 1 — Inventory every gate** — `gate-concierge/SKILL.md:101–123`: compare private contract, supplied event notes, proposal, stack, manifest and submission-draft requirements. Inventory reflected in `docs/gates/2026-12-21-gate-ledger.md`.
+- [x] **Stage 2 — Classify each gate into a tier** — `gate-concierge/SKILL.md:125–143`: credential, wallet, account and irreversible submission classes assigned/declined; prohibited mainnet/main wallet/real-funds/KYC grouped in human-reserved tier C. Local runtime requires none.
+- [x] **Stage 3 — Write and present the gate ledger, then STOP** — `gate-concierge/SKILL.md:146–172`. The committed private ledger is at the authored path and is part of the final handoff rather than a separate request for access; no external act advanced past preflight.
+- [x] **Stage 4 — Execute a consented gate, verify, record** — Not applicable under `gate-concierge/SKILL.md:174–177`; no gate was consented for execution. Ledger status remains declined. No closing pass; the private fallback explicitly excludes the closing scope.
+
+### First Step 2 conformance correction
+Original candidate `2e4b88fdaeb106561a4f5e26c8371e60b4af2f27` and original worker-5 logs preserved. Independent Step 2 audit returned DEVIATIONS (two process items, no functional defect; detached initial audit SHA-256 `4f2c9eed0a60bcb30a6acbab9d6850fa43649d141c45a6f489c9b67b34acff1a`). Work below does not alter prior timestamps, effective-model claims, code, plan, tests, README or commit history.
+- Task 5 replay: the explicit spawn parameters were `model=gpt-6.2-astra`, `reasoning_effort=xhigh`. This is a launch receipt, not attestation of effective model. Fresh isolated input checkpoint `65552b10ae3632832e7abf14c25cbf2cb038e228` (P01-build-task4.bundle). Pinned executor returned DONE, exactly README.md; fresh worker red exit 1, green literal PASS exit 0, exact approved subject. Lead independently confirmed red and green in a second clone of task4 and re-ran literal green on unchanged canonical main.
+- Pinned worker commit `10b709269d86e02eff3a1c8500affa0f4abe13c4`; resulting complete project tree `3ee270c41a502ef75b9c53928f85bcf4827b4bbe`, identical to canonical task 5 `5aa54f271f4871544e6db8f74ee9f69fd4046802` (including README byte equality). No no-op application or history rewrite. Preserve both the original inherited-parameter execution and verified pinned replay. Full standalone pinned-worker bundle SHA-256 `9fc6c4754e9895d8c8ef35fc482b7fb0b000170485f90ce28005a1304d2c1a8b`.
+- Stage checklists above tick evidence or conditional N/A by exact kit location. Prior 5/5 gates, 9/9 tests and private CLI findings remain. Fresh final conformance re-audit pending. Detached correction SHA-256 receipts:
+
+```text
+1ec98a05fa305f023b13661ea95c62467a57a9add6ce430a2758d3e2c2a0597f  worker-5-pinned/result.txt
+2e4369b4e4528c316d3a106babd8138b2d71515350fa6898f6cce2037a271a7f  worker-5-pinned/task.patch
+bfcc4331f54fadac5558df882fd275a9c115f8797cf0b29a9972f188e0e3cb83  worker-5-pinned/red.log
+111eefcb01c9fd79007db5ddf73590a645c867f50f555ebe86d7743f0587b4f8  worker-5-pinned/green.log
+bfcc4331f54fadac5558df882fd275a9c115f8797cf0b29a9972f188e0e3cb83  worker-5-pinned/lead-red.log
+111eefcb01c9fd79007db5ddf73590a645c867f50f555ebe86d7743f0587b4f8  worker-5-pinned/lead-review-green.log
+111eefcb01c9fd79007db5ddf73590a645c867f50f555ebe86d7743f0587b4f8  worker-5-pinned/lead-canonical-green.log
+2bf08b38721f0e204946f84487e80fb98d03239b6d71c7b7e2b4575fb9017674  worker-5-pinned/lead-reviewed.diff
+```
