@@ -40,3 +40,9 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 ## Step 3 — Converge on the external rubric (never on preference)
 ## Step 3.5 — Framing pass (before writing the brief)
 ## Step 4 — Commit to one brief and hand off to the architect
+
+### Local Step 0 verification
+- Step 1 inputs: full event match, supplied open-pool text, authored contract.
+- Steps 2–3: delegated candidate generation and read-only proof-of-concept selection; evidence checked before final status below. Prior-art contrast with SettleMap is bounded to its supplied description.
+- Step 3.5 and Step 4: brief and six-field architect kickoff present. Historical fixture time (2019-10-25), operation ID 113725249324908545, amount 0.0380000, issuer, beneficiary and asset code independently matched against the [SDF pagination example](https://developers.stellar.org/docs/data/apis/horizon/api-reference/structure/pagination/page-arguments). It is not a newly generated on-chain receipt. The output labels both simulated journal cases.
+- Calendar fit: no registration, settlement or remote systems are needed. Under a three-hour active cap, the scoped single-process reader, exact integer comparator, local files and end-to-end command are a reasonable fit; no claim of an already-built result.
