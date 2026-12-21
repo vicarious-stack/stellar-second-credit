@@ -64,3 +64,7 @@ cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web
 
 ### Final private Step 0 verdict and episode timing
 Auditor rechecked isolated clone 48a1dcb and delivered **PASS for private local Step 0 only** at 20:07:44Z; audit.md holds the independent verdict. Correction round 1 closed all four findings. The original public/on-chain gate, GitHub publication, real-deployment and submission requirements remain NOT MET. No model attestation or actual independent judge blindness was inferred. Historical boot receipt was committed after idea-seat start and remains disclosed. No live project or code was built in this episode. Start 2026-12-21T19:57:02+00:00, close 2026-12-21T20:07:52+00:00, elapsed 10m 50s; no owner wait. Step 1 starts only in a new episode under the private scope.
+
+## Step 1 — Private architect: intake and written spec
+- 2026-12-21T20:16:25Z: local bundle recovery verified Step 0 ancestry and committed spec. Private CLI design approved before spec. Written-spec reviewer required separate rawSightings and uniquePayments; change 448ce6d sealed and checked. Independent written re-review APPROVE; both published-record demos must report 2/1 independently of posting count. No public gate is claimed.
+- Standalone replay is one subsystem. I’m using the writing-plans skill to create the implementation plan.
