@@ -13,7 +13,7 @@
 
 **Judging criteria (published).** Working product 30, innovation 25, market fit 25, code quality 20. This private version does not meet the separate public-repository and on-chain-proof submission requirements.
 
-**Why it wins.** [Stellar Lab's operations explorer](https://lab.stellar.org/endpoints/horizon/operations/account) shows the chain record; [SettleMap](https://www.teapawt.org/gwdc2026korea) is described in the supplied winners corpus as batch payments, risk checks and reconciliation. The proposed market-fit edge for a deposit operator is a specific answer neither cited description demonstrates: the same repeated import can balance with one posting or expose two distinct credits and their exact excess. No superiority claim about production reliability or code quality.
+**Why it wins.** [Stellar Lab's operations explorer](https://lab.stellar.org/endpoints/horizon/operations/account) shows the chain record; [SettleMap](https://www.teapawt.org/gwdc2026korea) is described in the supplied winners corpus as batch payments, risk checks and reconciliation. The proposed market-fit edge for a deposit operator, not a claim about production reliability or code quality, is a specific answer neither cited description demonstrates: the same repeated import can balance with one posting or expose two distinct credits and their exact excess.
 
 **Demo money shot (15 seconds).** Before (0–4s): two sightings of a 0.0380000 TFC payment and two simulated journal postings are visible. One action (4–6s): run the local reconciliation. After (6–15s): one unique payment, two credits, **+0.0380000 TFC over-credited**; show both journal references, the operation ID and its documentation source. The one-posting control balances.
 
