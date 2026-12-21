@@ -4,8 +4,8 @@
 **Tollgate.** `docs/tollgate/2026-12-21-tollgate.md`: 0 inputs clear; Step 2 actual stack checks passed (see Step 2 re-probe). Model routing requested gpt-6.2-astra/xhigh, not independently verified.
 **Goal.** A genuinely runnable, private Stellar-native prototype, without chain writes or live event entry.
 **Strategy decisions.** Open competition, no sponsor track invented. Safe-feasible for private testable demo. Reuse matched pack, dated Dec 16, under seven days old; new project, no source from earlier projects. No video or gate-concierge outward actions under user-approved private build fallback; this is not permission to distribute.
-**Step status.** 0a reused: `docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md` exists and published criteria match captured rules. Prior competition is incomplete (builds are private); pack has unresolved version and address gaps. 0: independent final re-audit PASS for the private substitute after one correction round; original/public on-chain gate NOT MET. 1: independent private architecture re-audit PASS; 2: all five local gates and clean-clone CLI confirmation passed; fresh independent audit pending. 2.5 and 3 excluded (private only).
-**Next action.** Obtain independent Step 2 conformance verdict, then hand private local artifacts to the queue hub. No outward action.
+**Step status.** 0a reused: `docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md` exists and published criteria match captured rules. Prior competition is incomplete (builds are private); pack has unresolved version and address gaps. 0: independent final re-audit PASS for the private substitute after one correction round; original/public on-chain gate NOT MET. 1: independent private architecture re-audit PASS; 2: all five local gates and clean-clone CLI confirmation passed; independent private conformance audit PASS. 2.5 and 3 excluded (private only).
+**Next action.** P01 private run list complete. Keep project local; no outward action.
 **Open blockers.** No portal account, live chain, paid resources, or source-publication permission is assumed by this fallback.
 ## Decisions
 - Step 2: private preflight verified all five manifest flags against actual task steps; public gate classes remain declined under the private amendment. Two no-dependency, disjoint workers (tasks 1 and 3) shared an input; serialized lead checks before commit, then 2 → 4 → 5. Workers used independent private clones. Campaign pin documented in every worker prompt; task 5 spawn inherited the runtime model, and effective IDs were not independently attested. The worker-local commit is only the required mail patch transport under DOTS §6/§16; the lead reviewed the staged diff and independently tested it against current main before accepting via git am --3way. No remote push; private standalone bundle is canonical (LOCAL).
@@ -288,7 +288,7 @@ cb7b133450d57fa531f28f56a6335612fabe5a36a0463134acb0f5d608d2efb5  clean-qa/missi
 bc2d561d94a72788690a0650756c0b2b7205a4820f4cab9e2e90880c9e8c9dae  clean-qa/repeat.json
 f60a48c7c0d2ff48f60ac154be2fd6bf4df92659b2135bc39a070adc9bd4e8ca  clean-qa/summary.txt
 ```
-Private gate tail: none blocks this offline tool. Wallet, faucet, signup, deploy/network, recording, release, verified participant identity and filing not performed or authorized. No contract or project transaction, no demo-video URL, no submission confirmation. No further outward action. Independent end-of-step audit pending; neither public-compliant nor submitted.
+Private gate tail: none blocks this offline tool. Wallet, faucet, signup, deploy/network, recording, release, verified participant identity and filing not performed or authorized. No contract or project transaction, no demo-video URL, no submission confirmation. No further outward action. Independent Step 2 audit PASS for this private prototype; neither public-compliant nor submitted.
 
 ### Step 2 stage receipt checklist (first conformance correction)
 Each checked row identifies real evidence or records why an explicitly conditional operation was not performed. The verbatim lists above are retained.
@@ -314,7 +314,7 @@ Each checked row identifies real evidence or records why an explicitly condition
 Original candidate `2e4b88fdaeb106561a4f5e26c8371e60b4af2f27` and original worker-5 logs preserved. Independent Step 2 audit returned DEVIATIONS (two process items, no functional defect; detached initial audit SHA-256 `4f2c9eed0a60bcb30a6acbab9d6850fa43649d141c45a6f489c9b67b34acff1a`). Work below does not alter prior timestamps, effective-model claims, code, plan, tests, README or commit history.
 - Task 5 replay: the explicit spawn parameters were `model=gpt-6.2-astra`, `reasoning_effort=xhigh`. This is a launch receipt, not attestation of effective model. Fresh isolated input checkpoint `65552b10ae3632832e7abf14c25cbf2cb038e228` (P01-build-task4.bundle). Pinned executor returned DONE, exactly README.md; fresh worker red exit 1, green literal PASS exit 0, exact approved subject. Lead independently confirmed red and green in a second clone of task4 and re-ran literal green on unchanged canonical main.
 - Pinned worker commit `10b709269d86e02eff3a1c8500affa0f4abe13c4`; resulting complete project tree `3ee270c41a502ef75b9c53928f85bcf4827b4bbe`, identical to canonical task 5 `5aa54f271f4871544e6db8f74ee9f69fd4046802` (including README byte equality). No no-op application or history rewrite. Preserve both the original inherited-parameter execution and verified pinned replay. Full standalone pinned-worker bundle SHA-256 `9fc6c4754e9895d8c8ef35fc482b7fb0b000170485f90ce28005a1304d2c1a8b`.
-- Stage checklists above tick evidence or conditional N/A by exact kit location. Prior 5/5 gates, 9/9 tests and private CLI findings remain. Fresh final conformance re-audit pending. Detached correction SHA-256 receipts:
+- Stage checklists above tick evidence or conditional N/A by exact kit location. Prior 5/5 gates, 9/9 tests and private CLI findings remain. The fresh final conformance re-audit later passed; see the closeout below. Detached correction SHA-256 receipts:
 
 ```text
 1ec98a05fa305f023b13661ea95c62467a57a9add6ce430a2758d3e2c2a0597f  worker-5-pinned/result.txt
@@ -326,3 +326,8 @@ bfcc4331f54fadac5558df882fd275a9c115f8797cf0b29a9972f188e0e3cb83  worker-5-pinne
 111eefcb01c9fd79007db5ddf73590a645c867f50f555ebe86d7743f0587b4f8  worker-5-pinned/lead-canonical-green.log
 2bf08b38721f0e204946f84487e80fb98d03239b6d71c7b7e2b4575fb9017674  worker-5-pinned/lead-reviewed.diff
 ```
+
+### Final Step 2 conformance and terminal handoff
+- Independently reviewed candidate main: `49a336f99487e5d0176dc6c4734fcf4387f87ddf`; audit SHA-256 `260ffd9fcf63b72cccbf67caf153567607f545982ac02a2179ef634d41f4a131`. The audit is a detached, independently generated artifact, not this runsheet.
+- Close: 2026-12-21T20:31:32+00:00. Step 2 approximately 7m 30s active (excluding approximated maintenance gap); project cumulative ≈28m 47s, under three hours. Between 20:26:49Z and approximately 20:27:20Z no productive work is charged. Concurrent executor work is not double-counted.
+- Effective scope: 0a reused; 0, 1 and 2 independently passed under the private/LOCAL scope; 2.5 and 3 outside the locked run list. No GH-OPS are authorized under the private amendment. No wallet, credentials, chain transaction, deployment, uploaded demo, public release or DoraHacks submission. No such action is a pending dependency for the local project.
