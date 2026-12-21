@@ -1,0 +1,179 @@
+{
+  "project": "second-credit",
+  "spec": "docs/superpowers/specs/2026-12-21-second-credit-design.md",
+  "subsystems": [
+    "replay"
+  ],
+  "tasks": [
+    {
+      "id": "replay:1",
+      "subsystem": "replay",
+      "title": "Exact amounts and asset keys",
+      "plan": "docs/superpowers/plans/2026-12-21-replay.md",
+      "depends_on": [],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/values.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/values.test.mjs"
+        ]
+      },
+      "provides": [
+        "check(ok, code)",
+        "account(v)",
+        "units(v)",
+        "money(n, signed = false)",
+        "asset(row)"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "node --test tests/values.test.mjs",
+        "expect": "PASS"
+      },
+      "commit": "feat: normalize exact amounts and issuer-qualified assets",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending",
+      "model_tier": "standard"
+    },
+    {
+      "id": "replay:2",
+      "subsystem": "replay",
+      "title": "Reconcile scoped exports and posted credits",
+      "plan": "docs/superpowers/plans/2026-12-21-replay.md",
+      "depends_on": [
+        "replay:1"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "src/reconcile.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/reconcile.test.mjs"
+        ]
+      },
+      "provides": [
+        "reconcile(packet)"
+      ],
+      "requires": [
+        "check(ok, code)",
+        "account(v)",
+        "units(v)",
+        "money(n, signed = false)",
+        "asset(row)"
+      ],
+      "gate": {
+        "run": "node --test tests/reconcile.test.mjs",
+        "expect": "PASS"
+      },
+      "commit": "feat: compare scoped payment operations with journal postings",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending",
+      "model_tier": "top"
+    },
+    {
+      "id": "replay:3",
+      "subsystem": "replay",
+      "title": "Construct the two documented-record scenarios",
+      "plan": "docs/superpowers/plans/2026-12-21-replay.md",
+      "depends_on": [],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "src/demo.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/demo.test.mjs"
+        ]
+      },
+      "provides": [
+        "demo(mode)",
+        "source"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "node --test tests/demo.test.mjs",
+        "expect": "PASS"
+      },
+      "commit": "feat: add historical payment and simulated journal cases",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending",
+      "model_tier": "standard"
+    },
+    {
+      "id": "replay:4",
+      "subsystem": "replay",
+      "title": "Expose deterministic offline replay commands",
+      "plan": "docs/superpowers/plans/2026-12-21-replay.md",
+      "depends_on": [
+        "replay:2",
+        "replay:3"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "bin/second-credit.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "tests/cli.test.mjs"
+        ]
+      },
+      "provides": [
+        "node bin/second-credit.mjs"
+      ],
+      "requires": [
+        "reconcile(packet)",
+        "demo(mode)",
+        "source"
+      ],
+      "gate": {
+        "run": "node --test tests/cli.test.mjs",
+        "expect": "PASS"
+      },
+      "commit": "feat: expose repeat double and file replay commands",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending",
+      "model_tier": "standard"
+    },
+    {
+      "id": "replay:5",
+      "subsystem": "replay",
+      "title": "Document both cases and file input",
+      "plan": "docs/superpowers/plans/2026-12-21-replay.md",
+      "depends_on": [
+        "replay:4"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [],
+        "modify": [
+          "README.md"
+        ],
+        "test": []
+      },
+      "provides": [],
+      "requires": [
+        "node bin/second-credit.mjs"
+      ],
+      "gate": {
+        "run": "node -e 'const fs=require(\"node:fs\");const a=fs.readFileSync(\"README.md\",\"utf8\").split(/\\r?\\n/);const want=[\"# Second Credit\", \"## Demo\", \"## What it does\", \"## Quickstart\", \"## Built at Stellar Hacks: Full Orbit\", \"## Install\", \"## Usage\", \"## Commands / API reference\", \"## How it works\", \"## How to run\", \"## License\"];let fence=false;const got=a.filter(l=>{if(l.startsWith(String.fromCharCode(96).repeat(3))){fence=!fence;return false}return !fence&&/^#{1,2} /.test(l)});if(a[0]!==\"<!-- readme-schema: R3-cli-tool v1 + event-overlay -->\"||JSON.stringify(got)!==JSON.stringify(want))process.exit(1);console.log(\"PASS\")'",
+        "expect": "PASS"
+      },
+      "commit": "docs: explain offline reconciliation and evidence limits",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending",
+      "model_tier": "standard"
+    }
+  ]
+}

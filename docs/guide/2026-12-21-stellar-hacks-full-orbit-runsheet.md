@@ -68,3 +68,47 @@ Auditor rechecked isolated clone 48a1dcb and delivered **PASS for private local 
 ## Step 1 — Private architect: intake and written spec
 - 2026-12-21T20:16:25Z: local bundle recovery verified Step 0 ancestry and committed spec. Private CLI design approved before spec. Written-spec reviewer required separate rawSightings and uniquePayments; change 448ce6d sealed and checked. Independent written re-review APPROVE; both published-record demos must report 2/1 independently of posting count. No public gate is claimed.
 - Standalone replay is one subsystem. I’m using the writing-plans skill to create the implementation plan.
+
+### Architect kit receipt and stage checklist (Step 1, LOCAL)
+Pinned kit zip SHA-256: 078fe5210408eec74dc3e538accedeb1aca71a431106fc46a57fb4318461ddb8. Source documents byte-checked against extracted kit:
+~~~text
+b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
+f9caaab61ff7701d46202233454090eee1bf535b835b1a7f86e4e55a29fb93ff  architect/SKILL.md
+5a1fb952de6228aad9d3361e103845c23f641088cae0e699f048619534abdac0  guide/SKILL.md
+257b91f891ca7085d780b3f52d55c6f7d331315e40b0504c7b353ac55616f022  autopilot/SKILL.md
+7dc8b2da37ddfbcf7cafc88a426d25470e27bc2ae3bb657a7d2a1c7517820a91  references/task-contract.md
+5a37677d693187220dae5d1e85f11002572e54c135b026800250b12784c93521  references/conventions.md
+afd81ab910cd86e0d828ce565f8ded6c678a512f383fcf2682dddbaa71e5dee5  references/readme-schemas.md
+56b76d354963c7792e246a668f6002f5f534c352686f58730471c5508a27660a  references/roles.md
+b8dfadd32572b7e5174c187064f9855304220f8813e62b71a38ca6c3028ea5ad  references/campaign-contract.md
+fa98367a3acac5eae7fbdf3304482327a4b9161e15b10a085dd75d6524700f21  references/tollgate.md
+182a5ed58f12d4216972861461afb886c73da694365be65d30b6751e1522ff2c  references/model-routing.md
+3bb0da2a5407724ea97a13122e53c2a9099f8d849dd1e14905c419da7392750d  references/repo-bootstrap.md
+421e8f05c625e96e508a6456ee6c726d7e1831623836f0eaf4471a6d52226955  references/pipeline-fallback.md
+bba47904a7f6bbee3bf8a107ebbe84e65d392be683bbb898ded736b29e415f90  references/vendor/superpowers/brainstorming/SKILL.md
+12cb5ed58aef41b8da6fbb505547c71ca3f5658c83b66ca6e556c936308b3189  references/vendor/superpowers/brainstorming/spec-document-reviewer-prompt.md
+4fd4627d2c02367879c0307d7249270bed633317ff9be82e926a6d57bf5d331b  references/vendor/superpowers/writing-plans/SKILL.md
+6fce2aa83c63715697e9dd86050c820716100b91efbd9f12bab8477ecc060256  references/vendor/superpowers/writing-plans/plan-document-reviewer-prompt.md
+c9ac2b5cd47b17331ec7cc210cd84d046ba18d8cf184103a9b38040415b32da9  prompts/INVOKE_ARCHITECT.md
+ca4b8ce8c3369aa37d77a37e672088254191e4002b17ae4a7638b55e749621dc  prompts/INVOKE_ORCHESTRATOR.md
+f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE_GATE_CONCIERGE.md
+~~~
+- [x] Stage 1 — Ingest: locked amended contract, actual Step-0 emitted kickoff, brief and Full Orbit pack; selected Node ≥22.12 and classic Horizon fixture, historical documentation only.
+- [x] Stage 2 — Brainstorm into a spec: selected standalone CLI after comparing DB and browser alternatives (detached architecture-choices.md); design-approval.md predates the written spec. Spec was committed at cd1d666, reviewed by a fresh independent reviewer; required visible sighting/unique counts fixed at 448ce6d, approval sealed at b5cb6b3.
+- [x] Stage 3 — Decompose into plans: single bounded subsystem; four code/test tasks, one late README task (R3 with “How to run” overlay). Committed plan f7738e8; independent plan reviewer exercised complete snippets in a disposable clone before manifest creation, 5 red / 5 green gates, 9 tests pass. Plan sandbox success is NOT a project build.
+- [x] Stage 4 — Review and hand off: independent plan APPROVE, no implementation changes requested. Generated manifest solely from reviewed task blocks; checked acyclicity, references, direct dependency signatures, plan fields incl. concrete tiers, no missing effort, no deploy/key/fund actions, all required top pins. Private draft + stack requirements committed. Stage conformance auditor checks the full baton next.
+### Step 1 decisions and limitations
+- KIT-SILENT / adapter: README stamp/headings comparator is a single Linux Node shell command rather than PowerShell; it compares exact stamp and ordered headings, ignores fenced sections, reports PASS, and needs no extra test file. Portfolio transport is local Git bundle, not GitHub or public establishment. The “push” and rename/remote identity are deliberately unfulfilled, not waived for an event entry. Node v24.24.0 and Git 2.56.1 probed; no packages were installed.
+- ADAPTER-GAP: model/tier named in campaign contract but effective model not separately attested; nested reviewers use inherited model. Recovery architect continued the prior architect’s work from a verified written-spec bundle and did not repeat the approved design. Reviewer prompts supplied source paths, not an external hosted tool; the literal worker header was re-sent to the plan reviewer and the original spec reviewer received a role assignment, the design and actual kit. No claim that every initial chat message was the literal kit wrapper.
+- Factual historical fields checked in official Page Arguments lines 288–301: record 113725249324908545, from GBVI7F7QBE3ZEHP7HUAXAEKENITQKCXR5CML5JMOCHJN6EOQXLTSJYJI, recipient/issuer/hash/amount per spec. This is not fresh proof; the runtime has zero network requirements.
+- Quality evidence file digests (detached local verdicts, handed to next seat):
+~~~text
+d93818294f7fdf6fc329f56bf9ac5814e93e08ee4f324584d1e803e70aace271  architect-dispatch.txt
+7dfb40f978bbf11d6f64ec52524e8ad5a0a35e13223af4149325c833be85a270  architecture-choices.md
+da6b5a736ea5f45269cd2bf879d0de0b041904209d982bceb1529ee6773de845  design-approval.md
+938e5cbc31e738d7d5c307b7bc6ee03ab1921ad1003526ec6ddab16602dba1bc  spec-review-verdict-initial.md
+fa9e15239c625aac6c4723210bfc860860d81e5a9a6ca4296a6d795c7da21c03  spec-review-verdict.md
+af0149fe65264bafe3447c5590f15f4fcee4cc49131fbd7bbc0dd85b5b925538  plan-review.md
+7f0a7966e35fc01b6ed4c4ab101e0621fbf0048d3c724c74fe7ab94c7760ba16  manifest-validation.log
+~~~
+- Verified guide baton from committed source + clean bundle; pre-audit arrangement: plan at f7738e8 reviewed before manifest. Public-repo and on-chain eligibility still NOT MET. First architecture interval ~20:08:53Z–20:11:30Z, recovery from ~20:14:50Z; no activity charged between episodes. Fresh audit now pending; no user input.
