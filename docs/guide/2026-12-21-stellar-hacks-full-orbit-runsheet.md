@@ -4,8 +4,8 @@
 **Tollgate.** `docs/tollgate/2026-12-21-tollgate.md`: 0 inputs clear; stack checks for 2 pending. Model routing requested gpt-6.2-astra/xhigh, not independently verified.
 **Goal.** A genuinely runnable, private Stellar-native prototype, without chain writes or live event entry.
 **Strategy decisions.** Open competition, no sponsor track invented. Safe-feasible for private testable demo. Reuse matched pack, dated Dec 16, under seven days old; new project, no source from earlier projects. No video or gate-concierge outward actions under user-approved private build fallback; this is not permission to distribute.
-**Step status.** 0a reused: `docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md` exists and published criteria match captured rules. Prior competition is incomplete (builds are private); pack has unresolved version and address gaps. 0: independent final re-audit PASS for the private substitute after one correction round; original/public on-chain gate NOT MET. 1 and 2 pending. 2.5 and 3 excluded (private only).
-**Next action.** Fresh architect session, only after hub schedules Step 1; read the exact corrected architect-kickoff.txt and the committed brief.
+**Step status.** 0a reused: `docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md` exists and published criteria match captured rules. Prior competition is incomplete (builds are private); pack has unresolved version and address gaps. 0: independent final re-audit PASS for the private substitute after one correction round; original/public on-chain gate NOT MET. 1: active private architect re-audit; 2: pending. 2.5 and 3 excluded (private only).
+**Next action.** Complete the private architectural conformance re-audit; start orchestration only once the hub verifies the final Step 1 bundle.
 **Open blockers.** No portal account, live chain, paid resources, or source-publication permission is assumed by this fallback.
 ## Decisions
 - Reuse the supplied same-event pack: compare the archive's dated directory to its event.md and INDEX.md. Do not recrawl the event.
@@ -15,6 +15,7 @@
 - Upload, repo visibility, submitted entry, new chain activity: excluded, not approved or attempted. No .env.
 ## Timing
 - Episode 1: private project opened 2026-12-21 19:56 UTC. Reused pack and locked the private scope before idea work. Worker start and stop stamps and audit close appear below.
+- Step 1, first seat: approximately 20:08:53Z to 20:11:30Z (2m37s, boundary approximate). Design approved 20:09:44Z; written spec commit 20:10:22Z. Interrupted; 20:11:30Z–~20:14:50Z not charged. Recovery architect active from ~20:14:50Z; written review approved 20:16:16Z after one narrow repair; initial plan reviewed 20:18:22Z, manifest at 20:18:57Z. Initial conformance audit at 20:20:56Z, one bounded correction and re-review. No owner waits. Final time follows at close.
 ## Step 0 source receipt
 Attached kit SHA 078fe5210408eec74dc3e538accedeb1aca71a431106fc46a57fb4318461ddb8. Selected kit files checked against exact unzipped bytes:
 b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
@@ -112,3 +113,14 @@ af0149fe65264bafe3447c5590f15f4fcee4cc49131fbd7bbc0dd85b5b925538  plan-review.md
 7f0a7966e35fc01b6ed4c4ab101e0621fbf0048d3c724c74fe7ab94c7760ba16  manifest-validation.log
 ~~~
 - Verified guide baton from committed source + clean bundle; pre-audit arrangement: plan at f7738e8 reviewed before manifest. Public-repo and on-chain eligibility still NOT MET. First architecture interval ~20:08:53Z–20:11:30Z, recovery from ~20:14:50Z; no activity charged between episodes. Fresh audit now pending; no user input.
+
+### Step 1 conformance correction round 1
+- First fresh audit of ea42e24: DEVIATIONS (four bounded categories), report held as arch-audit-initial.md SHA256 f82f160c57c222b7f8e1df09336fc072d41876a68f1c0d9c914c96ed1421b108. Verifying all six manifest checks and nine sandbox snippet tests did not erase defects in the vendor-only plan header, four missing literal PASS outputs, the omitted private team in the proposed README and two missing kit receipts/stale status.
+- 821bcf9 removed the prohibited vendor dispatch header and corrected the historical-source description. 156d8c0 made raw Node gates emit literal PASS only after node:test succeeds and documented “solo + AI” in the proposed README. Original review preserved; corrected plan review required before regenerating manifest. No design change, no product files.
+- Corrective reads (after initial audit, not represented as preplanning reads) from the exact pinned kit, including vendor overrides and Step 2 local handoff:
+3f43d69e86427ee17b90e5c24cc5ef756443bd1f0993dd3a1354868f1a23a1cc  references/vendor/superpowers/UPSTREAM.md
+33dfe6db6f4e847d347377847a4584bc7457a434f2401dfef3abdb7c2f5bbc83  orchestrator/SKILL.md
+- 2026-12-21T20:21:51Z: independent corrected plan APPROVE at 156d8c0 with all 5 red failures (exit 1, no PASS), 5 green gates (exit 0, literal PASS), negative controls suppress PASS, 9 combined tests green. Lead independently reran red and green cases with exact corrected snippets in another disposable clone; not production implementation. Mechanical projection regenerated after this approval; all six Stage 4 checks passed. Re-audit next. Detached report/check digests:
+f5d6debb6063e72a3503761369ddcff89a3a83c08d8c9a20c01aaf8e1a140058  plan-review-fix.md
+c2c00cfd01aeaadfd1bf2d744fc38e18bf05219961dfb53ca572b271bb790506  plan-fix-gates.log
+7f0a7966e35fc01b6ed4c4ab101e0621fbf0048d3c724c74fe7ab94c7760ba16  manifest-validation-fix.log

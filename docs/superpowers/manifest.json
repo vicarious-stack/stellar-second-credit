@@ -30,7 +30,7 @@
       ],
       "requires": [],
       "gate": {
-        "run": "node --test tests/values.test.mjs",
+        "run": "node --test tests/values.test.mjs && echo PASS",
         "expect": "PASS"
       },
       "commit": "feat: normalize exact amounts and issuer-qualified assets",
@@ -68,7 +68,7 @@
         "asset(row)"
       ],
       "gate": {
-        "run": "node --test tests/reconcile.test.mjs",
+        "run": "node --test tests/reconcile.test.mjs && echo PASS",
         "expect": "PASS"
       },
       "commit": "feat: compare scoped payment operations with journal postings",
@@ -99,7 +99,7 @@
       ],
       "requires": [],
       "gate": {
-        "run": "node --test tests/demo.test.mjs",
+        "run": "node --test tests/demo.test.mjs && echo PASS",
         "expect": "PASS"
       },
       "commit": "feat: add historical payment and simulated journal cases",
@@ -136,7 +136,7 @@
         "source"
       ],
       "gate": {
-        "run": "node --test tests/cli.test.mjs",
+        "run": "node --test tests/cli.test.mjs && echo PASS",
         "expect": "PASS"
       },
       "commit": "feat: expose repeat double and file replay commands",
