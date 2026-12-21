@@ -1,19 +1,26 @@
 # P01 · Full Orbit private build runsheet
 **Event.** [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail), Stellar Hacks team on behalf of SDF. Dec 29, 2026 20:00 UTC in supplied capture; the current organizer countdown governs. Working product 30, innovation 25, market fit 25, code quality 20.
 **Project repo.** P01 local Git main, pipeline-created; not on GitHub.
-**Tollgate.** `docs/tollgate/2026-12-21-tollgate.md`: 0 inputs clear; stack checks for 2 pending. Model routing requested gpt-6.2-astra/xhigh, not independently verified.
+**Tollgate.** `docs/tollgate/2026-12-21-tollgate.md`: 0 inputs clear; Step 2 actual stack checks passed (see Step 2 re-probe). Model routing requested gpt-6.2-astra/xhigh, not independently verified.
 **Goal.** A genuinely runnable, private Stellar-native prototype, without chain writes or live event entry.
 **Strategy decisions.** Open competition, no sponsor track invented. Safe-feasible for private testable demo. Reuse matched pack, dated Dec 16, under seven days old; new project, no source from earlier projects. No video or gate-concierge outward actions under user-approved private build fallback; this is not permission to distribute.
-**Step status.** 0a reused: `docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md` exists and published criteria match captured rules. Prior competition is incomplete (builds are private); pack has unresolved version and address gaps. 0: independent final re-audit PASS for the private substitute after one correction round; original/public on-chain gate NOT MET. 1: independent private architecture re-audit PASS; 2: pending. 2.5 and 3 excluded (private only).
-**Next action.** Start Step 2 only from the hub-verified Step 1 bundle: perform private preflight inventory and stack probes, read the manifest, dispatch tested tasks, and re-run their gates.
+**Step status.** 0a reused: `docs/resources/2026-12-16-stellar-hacks-full-orbit/INDEX.md` exists and published criteria match captured rules. Prior competition is incomplete (builds are private); pack has unresolved version and address gaps. 0: independent final re-audit PASS for the private substitute after one correction round; original/public on-chain gate NOT MET. 1: independent private architecture re-audit PASS; 2: all five local gates and clean-clone CLI confirmation passed; fresh independent audit pending. 2.5 and 3 excluded (private only).
+**Next action.** Obtain independent Step 2 conformance verdict, then hand private local artifacts to the queue hub. No outward action.
 **Open blockers.** No portal account, live chain, paid resources, or source-publication permission is assumed by this fallback.
 ## Decisions
+- Step 2: private preflight verified all five manifest flags against actual task steps; public gate classes remain declined under the private amendment. Two no-dependency, disjoint workers (tasks 1 and 3) shared an input; serialized lead checks before commit, then 2 → 4 → 5. Workers used independent private clones. Campaign pin documented in every worker prompt; task 5 spawn inherited the runtime model, and effective IDs were not independently attested. The worker-local commit is only the required mail patch transport under DOTS §6/§16; the lead reviewed the staged diff and independently tested it against current main before accepting via git am --3way. No remote push; private standalone bundle is canonical (LOCAL).
 - Reuse the supplied same-event pack: compare the archive's dated directory to its event.md and INDEX.md. Do not recrawl the event.
 - No existing project repo. Canonical source is its local main and verified Git bundle; no remote acts.
 - No Rust/CLI/JS SDK on initial probe. Candidate may use public data and a documented Stellar primitive locally; never claim fixture results as network evidence.
 ## Parked
 - Upload, repo visibility, submitted entry, new chain activity: excluded, not approved or attempted. No .env.
 ## Timing
+- Step 2 this episode: started 2026-12-21T20:23:31Z. Preflight complete 2026-12-21T20:24:52Z. Task times are UTC; initial two workers overlap. Last pre-interruption checkpoint 20:26:49Z; recovered approximately 20:27:20Z. No completed gates were repeated in the resumed implementation sequence.
+- replay:1: worker checkout initialized 2026-12-21T20:25:03Z (checkout metadata) to lead verified commit/checkpoint 2026-12-21T20:25:24Z; zero task retries, no user wait.
+- replay:3: worker checkout initialized 2026-12-21T20:25:07Z (checkout metadata) to lead verified commit/checkpoint 2026-12-21T20:25:25Z; zero task retries, no user wait.
+- replay:2: worker checkout initialized 2026-12-21T20:25:40Z (checkout metadata) to lead verified commit/checkpoint 2026-12-21T20:26:06Z; zero task retries, no user wait.
+- replay:4: worker checkout initialized 2026-12-21T20:26:17Z (checkout metadata) to lead verified commit/checkpoint 2026-12-21T20:26:49Z; zero task retries, no user wait.
+- replay:5: worker checkout initialized 2026-12-21T20:27:55Z (checkout metadata) to lead verified commit/checkpoint 2026-12-21T20:28:06Z; zero task retries, no user wait.
 - Episode 1: private project opened 2026-12-21 19:56 UTC. Reused pack and locked the private scope before idea work. Worker start and stop stamps and audit close appear below.
 - Step 1, first seat: approximately 20:08:53Z to 20:11:30Z (2m37s, boundary approximate). Design approved 20:09:44Z; written spec commit 20:10:22Z. Interrupted; 20:11:30Z–~20:14:50Z not charged. Recovery architect active from ~20:14:50Z; written review approved 20:16:16Z after one narrow repair; initial plan reviewed 20:18:22Z, manifest at 20:18:57Z. Initial conformance audit at 20:20:56Z, one bounded correction and re-review. No owner waits. Final re-audit closed 2026-12-21T20:22:40+00:00; recovery interval 7m50s, Step 1 active approximately 10m27s, project total approximately 21m17s including Step 0 10m50s, well under 3h. Interruption idle gap not charged.
 ## Step 0 source receipt
@@ -198,3 +205,87 @@ Preflight stage sequence (gate-concierge):
 ## Stage 4 — Execute a consented gate, verify, record
 
 Stages 1–3 done: inventory, classification and ledger. Stage 4 conditional: no consented gate. Boot complete. No deps install, public release, video, on-chain claim or user-facing status.
+
+### Step 2 build loop receipts · 2026-12-21T20:28:16Z
+Private preflight + Boot complete first (ledger and tollgate). All build-loop steps executed per task: DAG ready → content gate check → filled §3 dispatch → read executor evidence → independent lead red/green → scope and diff review → canonical commit. Orchestrator was autonomous: declarations for #1/#3 disjoint. No failed green gate, flake, retry, plan regeneration or human-gated task. Each gate verified again after applying patch to main.
+
+| Task | Authored tier/effort | Dispatched settings | Canonical task commit |
+|---|---|---|---|
+| replay:1 | standard / medium | gpt-6.2-astra / xhigh requested; effective ID not independently attested | 9dfa27f061 |
+| replay:3 | standard / medium | gpt-6.2-astra / xhigh requested; effective ID not independently attested | 43b63f697d |
+| replay:2 | top / high | gpt-6.2-astra / xhigh requested; effective ID not independently attested | 421a4938bf |
+| replay:4 | standard / medium | gpt-6.2-astra / xhigh requested; effective ID not independently attested | 65552b10ae |
+| replay:5 | standard / medium | gpt-6.2-astra / xhigh in worker prompt; spawn inherited, effective ID not independently attested | 5aa54f271f |
+
+- replay:1: Exact amounts and asset keys; red exit 1/no PASS (missing module under test); green exit 0/literal PASS. Scope: src/values.mjs, tests/values.test.mjs. Reviewed diff: conforms to the task block and exact upstream signature; no test weakened or additional file changed. Commit 9dfa27f06146a859678386012a6d7ab67d249226.
+- replay:3: Construct the two documented-record scenarios; red exit 1/no PASS (missing module under test); green exit 0/literal PASS. Scope: src/demo.mjs, tests/demo.test.mjs. Reviewed diff: conforms to the task block and exact upstream signature; no test weakened or additional file changed. Commit 43b63f697db96d38d84a9ddad55214bfe384c4e5.
+- replay:2: Reconcile scoped exports and posted credits; red exit 1/no PASS (missing module under test); green exit 0/literal PASS. Scope: src/reconcile.mjs, tests/reconcile.test.mjs. Reviewed diff: conforms to the task block and exact upstream signature; no test weakened or additional file changed. Commit 421a4938bf9523d83710e4bd2f6d5be4d008d012.
+- replay:4: Expose deterministic offline replay commands; red exit 1/no PASS (missing CLI executable); green exit 0/literal PASS. Scope: bin/second-credit.mjs, tests/cli.test.mjs. Reviewed diff: conforms to the task block and exact upstream signature; no test weakened or additional file changed. Commit 65552b10ae3632832e7abf14c25cbf2cb038e228.
+- replay:5: Document both cases and file input; red exit 1/no PASS (prior README lacked required schema); green exit 0/literal PASS. Scope: README.md. Reviewed diff: conforms to the task block and exact upstream signature; no test weakened or additional file changed. Commit 5aa54f271f4871544e6db8f74ee9f69fd4046802.
+
+Green handoff: combined suite from fresh bundle clone and deterministic CLI status/exits:
+
+```text
+Clean-clone main 5aa54f271f4871544e6db8f74ee9f69fd4046802
+node --test: 9 passed; 0 failed.
+repeat: command demo repeat; exit 0; BALANCED;
+double: command demo double; exit 1; DISCREPANCY;
+invalid-json: command replay FILE; exit 2; REVIEW; INVALID_JSON
+missing-file: command replay FILE; exit 2; REVIEW; FILE_READ_FAILED
+malformed-packet: command replay FILE; exit 2; REVIEW; PACKET_SCOPE
+bad-args: command demo not-a-case; exit 2; REVIEW; USAGE: demo repeat|double OR replay FILE
+custom-balanced: command replay FILE; exit 0; BALANCED;
+custom-excess: command replay FILE; exit 1; DISCREPANCY;
+custom-wrong-issuer: command replay FILE; exit 2; REVIEW; POSTING_ASSET_MISMATCH
+```
+Repeat: 2 sightings, 1 payment, 1 posting, difference 0.0000000 TFC. Double: same payment, 2 postings sim-A and sim-B, excess +0.0380000 TFC. Historical Stellar documentation sample only; duplicate observations and the journal are simulated. Custom files always get unverified provenance. No network queried by application. Hashes for detached raw receipts in private return packet:
+
+```text
+43fc140a9cd75ca774974447f9bdc4ae51ad9d6df000639481f313834747f87f  worker-1/task.patch
+f759778b21aa9b9f45a3088aef08e3233c846429bcae61b9ca01d6c148ba7977  worker-1/red.log
+7375d6609ee928be04a1e4cd9181a3e1dc0b7e6d1a030e2dcd64c2c512f2d197  worker-1/green.log
+9358a8a9543013f8b203becd002a3bd4cd62c2dacfd9dadf55e0131f8cebb31f  worker-1/lead-red.log
+820432e24b27e2c6f15ae96220dfa75227b77f36f933d721ff8377bda8568286  worker-1/lead-review-green.log
+f07a89a5c377c21859611eb66ae1e6bd07b571121750d101dadc085ab24b1227  worker-1/lead-green.log
+e04c1347dc7ed62757459b687c595c8d0c6ee3dd6128c50bc1d1594c0bef5738  worker-1/reviewed.diff
+aad8f1319117beab15f064e1b9f4f95e15ba49c0b6d00d114aef14d44ec507e1  worker-3/task.patch
+eaaa0a2e58d8e2a99ad22f00b45cb39440fd64b03606b07d1896404413b2c41b  worker-3/red.log
+4d8e3a071abba5d3fbe3a9daf8d434c089166fee517c399acbc7017f6a32b958  worker-3/green.log
+071a80fe2f3c543bb4f8bdff88bd783a7eb67840833b95bcc6bc2f9823e16d77  worker-3/lead-red.log
+3495613fb3773e94556bbeb15c0debfe089d3a31b46cafeab4100709e1fb9b1a  worker-3/lead-review-green.log
+069e860c937a9e5ea452b20d920e25924f234316ae42610a6d9043173e85e699  worker-3/lead-green.log
+e953b3d1eb3a7bb433b659ca68f009bccd40574bc6dbc77f4866835da4e30349  worker-3/reviewed.diff
+f60eaf612b82c1168c16f5b866f94361629b033b68f37ff224a6163cf393690e  worker-2/task.patch
+be7a30c081deb50a53492c2cbdfb8ed90f608503be553669332901d9fca74c98  worker-2/red.log
+b13e274b6c67d20faae468ddef06b713d6e1f85acdfd718037ca244801ddd078  worker-2/green.log
+85ac49ee8db5dbc069f568fc79da7479a2bd9599f934cb9df756f572f5f87216  worker-2/lead-red.log
+42752f4594b6e278b738f7d380d0fcfdb832cbff0b8ddffc75e41c178a700b9a  worker-2/lead-review-green.log
+e1ab6832d7a3136ff2327b482509279fba685640eaa137d5b3000babf0a96213  worker-2/lead-green.log
+9c59dff4c48c98cba5ff783ee79c20dc504899bad2cb010a97a17ddfaab3f967  worker-2/reviewed.diff
+be837557669bc84cd7b32e46a991499eb128e567b911da342a61e3dd63a6ed92  worker-4/task.patch
+9e4fb15c23e22bda54349b94fb67e13b5f0ed80182b727dd71334d55b08e2fb1  worker-4/red.log
+d8e19ba4a93256858c4aa2670b00a1494af514dcd59e933c01656c48ee6eb849  worker-4/green.log
+ef3fd7fd6fdf691b6303dd80d7271677a05397607ef8ffb108f49fecae40b71e  worker-4/lead-red.log
+d77a7d99fef0a558e28c57611b217b7b1ef2bfc2caf6270a8383450682ff8591  worker-4/lead-review-green.log
+3479a959bd5274ba7e75e862d80ec36d551480f8e65f270245192364e623e687  worker-4/lead-green.log
+366483bcb42167ab328ae92df3844c1ebda7141430c008490de42d4b3bdf73eb  worker-4/reviewed.diff
+3423eba564843f5f9edeaf90702419e09c31863f57653773a2ed033bfd6b2630  worker-5/task.patch
+bfcc4331f54fadac5558df882fd275a9c115f8797cf0b29a9972f188e0e3cb83  worker-5/red.log
+111eefcb01c9fd79007db5ddf73590a645c867f50f555ebe86d7743f0587b4f8  worker-5/green.log
+c72d178a2b7c16aa3a18b5cd96345c73b5ef32e59e5e89d94a4239a3df8edd6d  worker-5/lead-red.log
+695b9ae0dd4423d2c13f889439f8892871641035bba303f0977f0d53594172fb  worker-5/lead-review-green.log
+695b9ae0dd4423d2c13f889439f8892871641035bba303f0977f0d53594172fb  worker-5/lead-green.log
+2bf08b38721f0e204946f84487e80fb98d03239b6d71c7b7e2b4575fb9017674  worker-5/reviewed.diff
+9f5a41b549a6c6b20bfe5536e1d37170a9ea2b859c55a86f718ec0faad0022e0  clean-qa/all-tests.log
+c3765047f71ef3f09b75513c3bb79228d5a3f6ec04e6e744cae589e7091a7cb3  clean-qa/bad-args.json
+9d6a844f3b8dc6672f6db1172e68d809e28f38da45e34c5f3d41575aa8176412  clean-qa/custom-balanced.json
+be8c4b6eb4e0e61d5407d3996e357967836641a4649f9840412cd203ed542ae7  clean-qa/custom-excess.json
+fb7e56a64a7eaf26250b5e45c6fe798f04d3c27a66fe7b8cd3ac8258974ec53f  clean-qa/custom-wrong-issuer.json
+ee6ccfea5cf72f49aa722b9b5b21de36db4e07f97cbe4083bc6e2995b0c0a15e  clean-qa/double.json
+7138e4c547b12dc74b551e1e20927ec16aabb3673bf791b54693a79f9a132bf9  clean-qa/invalid-json.json
+483a5e811e298e9a0b7a68590c7ef6c5bcd70836a3810c243c4c2c094d708e36  clean-qa/malformed-packet.json
+cb7b133450d57fa531f28f56a6335612fabe5a36a0463134acb0f5d608d2efb5  clean-qa/missing-file.json
+bc2d561d94a72788690a0650756c0b2b7205a4820f4cab9e2e90880c9e8c9dae  clean-qa/repeat.json
+f60a48c7c0d2ff48f60ac154be2fd6bf4df92659b2135bc39a070adc9bd4e8ca  clean-qa/summary.txt
+```
+Private gate tail: none blocks this offline tool. Wallet, faucet, signup, deploy/network, recording, release, verified participant identity and filing not performed or authorized. No contract or project transaction, no demo-video URL, no submission confirmation. No further outward action. Independent end-of-step audit pending; neither public-compliant nor submitted.
