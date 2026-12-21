@@ -127,3 +127,74 @@ c2c00cfd01aeaadfd1bf2d744fc38e18bf05219961dfb53ca572b271bb790506  plan-fix-gates
 
 ### Step 1 final private conformance verdict
 Fresh independent auditor returned **PASS for private Step 1 only** against corrected main 0692c1d after one bounded correction round; detached final verdict arch-audit.md SHA256 42345ff94adae5a135ce1f091156dea0d3241493d3b4e391700bc39bbcf5c63c. Source, task gates and manifest were unchanged after the audit. Local bundle with full history is the authorized fallback, not a remote push. No product code is claimed at this stage. Step 2 next: inventory all gate classes locally without external actions, probe Node and Git and applicable JS row, execute reviewed tasks. External publication, fresh project on-chain evidence, demographic/rights assertions, filming or submission remain excluded and incomplete.
+
+### Step 2 private preflight and boot · 2026-12-21T20:24:50Z
+I'm using the gate-concierge skill to inventory every gate, and the orchestrator skill to dispatch one executor per task, prove each gate, and commit. Model requested gpt-6.2-astra/xhigh; no runtime attestation. Read verified Step 1 main. Declared DAG 1,3 → 2 (needs 1) → 4 (needs 2 and 3) → 5; provider signatures and five gate bodies cross-checked against committed plan. All five non-gated by flag **and** content.
+Private gate inventory committed in docs/gates/2026-12-21-gate-ledger.md. All external gates excluded. Boot probes in docs/tollgate/2026-12-21-tollgate.md. Conditional model probe not run: routing section already present (orchestrator Boot 5); preserved pin and degraded attestation. No GitHub operations.
+Receipt, pinned kit files read in this episode (SHA-256):
+
+```text
+b7c4db7ed2076b9d8cfd88803c926298cb6429aec07854a41fd93db3d58cfba3  README.md
+257b91f891ca7085d780b3f52d55c6f7d331315e40b0504c7b353ac55616f022  autopilot/SKILL.md
+5a1fb952de6228aad9d3361e103845c23f641088cae0e699f048619534abdac0  guide/SKILL.md
+33dfe6db6f4e847d347377847a4584bc7457a434f2401dfef3abdb7c2f5bbc83  orchestrator/SKILL.md
+2e659e3f400b082d2710186728d1c0f44270bc0c06e2f1ed3f2d4803ca9bd01d  executor/SKILL.md
+79329473572911321a792738c24549657e6131ccbc38c649288c99572dc21b53  gate-concierge/SKILL.md
+cb45abb37fa81e9b1cab0ef3ab84f5d4a1061a498d1e2916f6160d594497c4f6  mastermind/SKILL.md
+ca4b8ce8c3369aa37d77a37e672088254191e4002b17ae4a7638b55e749621dc  prompts/INVOKE_ORCHESTRATOR.md
+f563fe1aada2ec28ec4f5fe56937b857e475659bfe9ae5d776506c05131e26cf  prompts/INVOKE_GATE_CONCIERGE.md
+b11e8d88ae4b22a7184a76a5adb65457e732f8245b7da32136f02ebab31205d3  references/agents/executor-high.md
+134c6213fe940e8b56057be2aee82754126937b57a9282ecb5c3a153ff61416a  references/agents/executor-low.md
+7d2eb5009dec726d46f4ce791ae23d1807ec02dc4bcd1e243dc20a6e234ca73d  references/agents/executor-max.md
+cb1682d2a400c0fa6faa8a4ba57f299f7b227a36dac2c5ecb023cd5063b5a494  references/agents/executor-medium.md
+7f9eb2608e1a324c7de5970707a7c95ebb8f6e305cd801bfd4ef90f3bfd67acb  references/agents/executor-xhigh.md
+b8dfadd32572b7e5174c187064f9855304220f8813e62b71a38ca6c3028ea5ad  references/campaign-contract.md
+5a37677d693187220dae5d1e85f11002572e54c135b026800250b12784c93521  references/conventions.md
+85a0a5496d916ea1730b92208d6aeaa435f56aacb115b30bca207c31245cdaf9  references/demo-script-schema.md
+2fb33e9c2c8ff094c64a130f7247ba8a58ac88666e52c694d2cab2d7e344de96  references/demo-stack.md
+2d6b2e55134a9c8dd7a0c06597831635afdf1e7fb9930e3da9930e8d7121c090  references/faucets/README.md
+566a8d511a66322d2230e2d8a5339646a0e07ca85cd0b35db7bad5431c666e8c  references/faucets/_template.md
+cfbbd8b8b030aaf38a4791202c42017f8c1b1f4f4520777a35e597d1a02dc239  references/faucets/base-sepolia.md
+ed8527d235a29470b8a555cdd5a8d5a7606c52ccfc212c08c31f783a8813072d  references/idea-forge-cliches.md
+d713cd8e6d2303cdd91fb0ff4440d540de7183459f3ef288b5a48f324fdc996d  references/idea-forge-diverge.md
+46c0691dc34734b0c33bb4b2e81b09042b2e60fa204ad9ba378a6a3e467fcc1b  references/idea-forge-framing.md
+b3d523f05d0ad9664948e2eac7d8cdbe97a6997f7aa6520f1d23000f459f8a71  references/ideation-rubric.md
+182a5ed58f12d4216972861461afb886c73da694365be65d30b6751e1522ff2c  references/model-routing.md
+b105bb6e7862197c239d2375e0f7383a1ead77e84c2d65d1fe4d439293a7dad7  references/music-kit.md
+421e8f05c625e96e508a6456ee6c726d7e1831623836f0eaf4471a6d52226955  references/pipeline-fallback.md
+afd81ab910cd86e0d828ce565f8ded6c678a512f383fcf2682dddbaa71e5dee5  references/readme-schemas.md
+3bb0da2a5407724ea97a13122e53c2a9099f8d849dd1e14905c419da7392750d  references/repo-bootstrap.md
+56b76d354963c7792e246a668f6002f5f534c352686f58730471c5508a27660a  references/roles.md
+7dc8b2da37ddfbcf7cafc88a426d25470e27bc2ae3bb657a7d2a1c7517820a91  references/task-contract.md
+fa98367a3acac5eae7fbdf3304482327a4b9161e15b10a085dd75d6524700f21  references/tollgate.md
+40faa5d93a507a27c314e31bc08ee5794a8bd0c077d3968fa89a861434885db8  references/vendor/real-demo-video/SKILL.md
+0e35df463338782adc4aa39eaebd9154fa0b66f4dab1db47629225d40c9d0275  references/vendor/real-demo-video/UPSTREAM.md
+9a66acebf19197dac52648b4e9e04c8039de45f20ae350a408d57c4d02623b1b  references/vendor/real-demo-video/docs/validation.md
+5801d2204c69e55945eb904d64be139614232f339e6c04f9e5dafcc92c98fe34  references/vendor/real-demo-video/references/recording.md
+f0387b44088bb08c7e13b18cae485134414b6515b1f96cd3b7d365bc7cc79b0b  references/vendor/real-demo-video/references/review.md
+3f43d69e86427ee17b90e5c24cc5ef756443bd1f0993dd3a1354868f1a23a1cc  references/vendor/superpowers/UPSTREAM.md
+bba47904a7f6bbee3bf8a107ebbe84e65d392be683bbb898ded736b29e415f90  references/vendor/superpowers/brainstorming/SKILL.md
+12cb5ed58aef41b8da6fbb505547c71ca3f5658c83b66ca6e556c936308b3189  references/vendor/superpowers/brainstorming/spec-document-reviewer-prompt.md
+4fd4627d2c02367879c0307d7249270bed633317ff9be82e926a6d57bf5d331b  references/vendor/superpowers/writing-plans/SKILL.md
+6fce2aa83c63715697e9dd86050c820716100b91efbd9f12bab8477ecc060256  references/vendor/superpowers/writing-plans/plan-document-reviewer-prompt.md
+cd4b53fac590cd23fcdfb1e93c85c2718d4ad96db170e2cbd8377c799194cbb1  references/web3-seed-pack.md
+```
+
+Stage list, verbatim headings (orchestrator; status added below as gates land):
+## What this is
+## Boot (before any task)
+## The build loop
+## When a task fails (you are the mastermind now)
+## Mid-build regeneration
+## When the build is green (the hand-off you owe the user)
+## Parallelism (optional)
+## What you do NOT need in this mode
+## Boundaries
+
+Preflight stage sequence (gate-concierge):
+## Stage 1 — Inventory every gate
+## Stage 2 — Classify each gate into a tier
+## Stage 3 — Write and present the gate ledger, then STOP
+## Stage 4 — Execute a consented gate, verify, record
+
+Stages 1–3 done: inventory, classification and ledger. Stage 4 conditional: no consented gate. Boot complete. No deps install, public release, video, on-chain claim or user-facing status.
