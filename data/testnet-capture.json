@@ -1,0 +1,82 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "account": "GC77EQELTIF7TLP3KKRCYGRB2VADYPZYXUC3VKRIAHKYZTZUL7FNEI5B",
+  "payer": "GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC",
+  "capturedAt": "2026-12-23T15:26:36.861Z",
+  "transactions": [
+    {
+      "hash": "47ea950f98cc6f1dfe00632da370b3e8780167d8fc08669d282f3767c7f146b3",
+      "ledger": 6403172,
+      "createdAt": "2026-12-23T15:25:18Z"
+    },
+    {
+      "hash": "adad646e7256d41e08fc2a6862dd702653fe9ea2a5eb6f86478c0541f48b7519",
+      "ledger": 6403174,
+      "createdAt": "2026-12-23T15:25:28Z"
+    }
+  ],
+  "exports": [
+    {
+      "source": "https://horizon-testnet.stellar.org/accounts/GC77EQELTIF7TLP3KKRCYGRB2VADYPZYXUC3VKRIAHKYZTZUL7FNEI5B/payments?order=asc&limit=3",
+      "records": [
+        {
+          "id": "27501414330679297",
+          "transaction_successful": true,
+          "source_account": "GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC",
+          "type": "payment",
+          "transaction_hash": "47ea950f98cc6f1dfe00632da370b3e8780167d8fc08669d282f3767c7f146b3",
+          "asset_type": "native",
+          "from": "GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC",
+          "to": "GC77EQELTIF7TLP3KKRCYGRB2VADYPZYXUC3VKRIAHKYZTZUL7FNEI5B",
+          "amount": "25.0000000"
+        },
+        {
+          "id": "27501422920601601",
+          "transaction_successful": true,
+          "source_account": "GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC",
+          "type": "payment",
+          "transaction_hash": "adad646e7256d41e08fc2a6862dd702653fe9ea2a5eb6f86478c0541f48b7519",
+          "asset_type": "native",
+          "from": "GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC",
+          "to": "GC77EQELTIF7TLP3KKRCYGRB2VADYPZYXUC3VKRIAHKYZTZUL7FNEI5B",
+          "amount": "10.0000000"
+        }
+      ],
+      "skipped": [
+        {
+          "id": "27501410035740673",
+          "type": "create_account",
+          "reason": "NOT_A_PAYMENT"
+        }
+      ]
+    },
+    {
+      "source": "https://horizon-testnet.stellar.org/accounts/GC77EQELTIF7TLP3KKRCYGRB2VADYPZYXUC3VKRIAHKYZTZUL7FNEI5B/payments?order=asc&limit=3&cursor=27501414330679297",
+      "records": [
+        {
+          "id": "27501422920601601",
+          "transaction_successful": true,
+          "source_account": "GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC",
+          "type": "payment",
+          "transaction_hash": "adad646e7256d41e08fc2a6862dd702653fe9ea2a5eb6f86478c0541f48b7519",
+          "asset_type": "native",
+          "from": "GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC",
+          "to": "GC77EQELTIF7TLP3KKRCYGRB2VADYPZYXUC3VKRIAHKYZTZUL7FNEI5B",
+          "amount": "10.0000000"
+        },
+        {
+          "id": "27501422920601602",
+          "transaction_successful": true,
+          "source_account": "GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC",
+          "type": "payment",
+          "transaction_hash": "adad646e7256d41e08fc2a6862dd702653fe9ea2a5eb6f86478c0541f48b7519",
+          "asset_type": "native",
+          "from": "GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC",
+          "to": "GC77EQELTIF7TLP3KKRCYGRB2VADYPZYXUC3VKRIAHKYZTZUL7FNEI5B",
+          "amount": "10.0000000"
+        }
+      ],
+      "skipped": []
+    }
+  ]
+}

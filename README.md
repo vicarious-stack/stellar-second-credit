@@ -1,71 +1,111 @@
-<!-- readme-schema: R3-cli-tool v1 + event-overlay -->
 # Second Credit
 
-Was a Stellar deposit seen twice or credited twice? Compare exported payments with an independent journal, offline.
+Was a Stellar deposit seen twice, or credited twice? Compare payment records with your credit journal.
 
-## Demo
+A restarted import can read the same payment again without changing a customer's balance. It can also post that payment twice. Second Credit keeps those apart: it counts each on-chain operation once, then checks that your journal holds exactly one full posting for it, and reports any excess or shortfall per asset with the posting IDs.
 
-Both cases use [the fourth record in Stellar’s pagination example](https://developers.stellar.org/docs/data/apis/horizon/api-reference/structure/pagination/page-arguments), published as a testnet example for 2019-10-25. Only the original payment fields are historical. We generated the overlapping export and both journal scenarios. Neither is an actual customer record.
+## Who it is for
 
-| Case | Raw sightings | Unique payments | Posting IDs | Difference |
-|---|---:|---:|---|---:|
-| Repeat | 2 | 1 | sim-A | 0.0000000 TFC |
-| Double | 2 | 1 | sim-A, sim-B | +0.0380000 TFC |
-
-## What it does
-
-A restarted import can see a payment twice without changing a customer's books. Second Credit checks whether the journal contains one full posting for each distinct payment in the file. It shows individual operation and posting IDs and reports excess and shortfall separately for each asset. It cannot tell you what happened outside the supplied data.
-
-## Quickstart
-
-From this repository with Node 22.12 or later:
-
-```sh
-node bin/second-credit.mjs demo double
-```
-
-Exit 1 here is the expected finding: two postings for operation 113725249324908545. Run the repeat control to see the balanced case.
-
-## Built at Stellar Hacks: Full Orbit
-
-Team: solo + AI. Private build for the event’s open pool, focused on Stellar payments tooling. The local replay, two simulated cases and tests are project work; the historical record is not. No participant identity, event entry, on-chain proof or public release is claimed.
-
-## Install
-
-Node.js 22.12 or newer. No third-party modules, install command, account or network connection required.
-
-## Usage
-
-```sh
-node bin/second-credit.mjs demo repeat
-node bin/second-credit.mjs demo double
-```
-
-To try the file input without preparing a packet manually:
-
-```sh
-node --input-type=module -e "import {demo} from './src/demo.mjs'; console.log(JSON.stringify(demo('repeat')))" > sample-packet.json
-node bin/second-credit.mjs replay sample-packet.json
-```
-
-## Commands / API reference
-
-- `demo repeat` and `demo double`: print one JSON report with a source link, simulated components and scoped result.
-- `replay FILE`: read one local JSON packet and report unverified caller-supplied provenance regardless of labels in the file.
-- Exit 0: balanced. Exit 1: discrepancy. Exit 2: review needed, unsupported arguments, unreadable file or invalid JSON. A review result has an issue code, not a partial balance.
-
-Packet keys: `version:1`, `network` (nonempty passphrase), `account` (receiving G-address), `exports` (array of objects with the same network, account and a records array), and `journal` (same scope, `complete:true` and a postings array). Each record needs a positive canonical decimal-string `id`, `type:"payment"`, `transaction_successful:true`, `from`, `to`, a 64-character lowercase hexadecimal `transaction_hash`, an asset and an amount. Each posting needs a printable unique `postingId`, string `operationId`, asset and amount. Identical reposts of the same posting ID count once; conflicting reuse requires review.
-
-Amounts are positive plain decimal strings with no leading zeroes except the integer zero, at most seven fractional digits and a maximum of 922337203685.4775807. Use `asset_type:"native"` alone for native XLM. Otherwise supply `asset_type:"credit_alphanum4"` (1–4 alphanumeric characters) or `"credit_alphanum12"` (5–12), `asset_code`, and `asset_issuer`. G-address validation checks shape only, not checksum or existence.
-
-## How it works
-
-Within the declared network and account, normalize each payment by string operation ID and compare its sender, recipient, transaction hash, issuer-qualified asset and exact integer amount against repeated sightings. Compare the resulting payments with the separately deduplicated posting IDs. A complete empty journal means shortage; a missing journal or empty chain evidence means review. Multiple postings remain a discrepancy even if they exactly sum to the payment. Excess and shortfall do not cancel each other. This tool cannot verify completeness, finality or authenticity, and refuses unsupported operations and muxed recipients.
+Operators and developers who credit customers for incoming classic Stellar payments and keep their own journal of those credits.
 
 ## How to run
 
-From the project root run `node --test tests/*.test.mjs`, then `node bin/second-credit.mjs demo repeat` and `node bin/second-credit.mjs demo double`. No deployment, funded balance or API access is part of the demo.
+Node.js 22.12 or later. No third-party packages, install step, account, key or environment variable.
+
+```sh
+node bin/second-credit.mjs demo double
+```
+
+This replays two overlapping reads of the project's own Testnet payments against a simulated journal. It **exits 1 on purpose**: it found that one 10 XLM deposit was credited twice. The control, `demo repeat`, has the same repeated read with one credit each and exits 0.
+
+| Demo | Records read | Unique payments | Journal postings | Excess |
+|---|---:|---:|---:|---:|
+| `repeat` | 4 | 3 | 3 | 0.0000000 XLM |
+| `double` | 4 | 3 | 4 | +10.0000000 XLM |
+
+The demo and replay run offline. Two commands read Testnet:
+
+```sh
+node bin/second-credit.mjs verify
+node bin/second-credit.mjs import GC77EQELTIF7TLP3KKRCYGRB2VADYPZYXUC3VKRIAHKYZTZUL7FNEI5B packet.json
+```
+
+Tests: `node --test tests/*.test.mjs` (15 tests, offline).
+
+## Testnet proof
+
+Payments sent by this project's Testnet-only account [`GDQKVOPO…5EGCC`](https://stellar.expert/explorer/testnet/account/GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC) to its receive-only account [`GC77EQEL…NEI5B`](https://stellar.expert/explorer/testnet/account/GC77EQELTIF7TLP3KKRCYGRB2VADYPZYXUC3VKRIAHKYZTZUL7FNEI5B) (that account's secret was never kept).
+
+| Ledger | Payments | Transaction |
+|---|---|---|
+| 6403172 | 25 XLM | [`47ea950f…146b3`](https://stellar.expert/explorer/testnet/tx/47ea950f98cc6f1dfe00632da370b3e8780167d8fc08669d282f3767c7f146b3) |
+| 6403174 | 10 XLM **and** another 10 XLM | [`adad646e…b7519`](https://stellar.expert/explorer/testnet/tx/adad646e7256d41e08fc2a6862dd702653fe9ea2a5eb6f86478c0541f48b7519) |
+
+The second transaction is the interesting one: same hash, same amount, same sender and recipient, but two deposits. An importer that de-duplicates by transaction hash or amount loses one. Operation IDs keep them apart.
+
+`verify` asks Horizon whether each transaction succeeded, was sent by that account and contains exactly the saved payments. It exits 0 when they match, 1 when they differ and 2 when Horizon cannot answer. Testnet is reset from time to time; after a reset `verify` can no longer confirm anything, while `demo` still runs from [`data/testnet-capture.json`](data/testnet-capture.json). `node scripts/capture.mjs` rebuilds that file.
+
+**What is simulated:** every journal posting (`sim-1` …), and the claim that the journal is complete. No real customer or exchange record is used. The payments and both reads of them are real Testnet data.
+
+## Using your own data
+
+1. Read your account's payments into a packet. Run it again, as a restarted importer would, to add a second read.
+
+   ```sh
+   node bin/second-credit.mjs import <ACCOUNT> packet.json
+   node bin/second-credit.mjs import <ACCOUNT> packet.json --after <CURSOR>
+   ```
+
+2. Add your journal: a JSON array of postings, one per credit.
+
+   ```json
+   [{"postingId": "inv-1001", "operationId": "27501414330679297", "asset_type": "native", "amount": "25"}]
+   ```
+
+   ```sh
+   node bin/second-credit.mjs import <ACCOUNT> packet.json --journal journal.json
+   ```
+
+   This also adds one more read, which cannot change the totals. Any imported payment without a posting is reported as `SHORT`.
+
+3. Reconcile:
+
+   ```sh
+   node bin/second-credit.mjs replay packet.json
+   ```
+
+`import` reads one page (up to `--limit`, default 200) from `https://horizon-testnet.stellar.org`. It keeps successful `payment` operations received by the account and **lists everything else it skipped, with a reason**. It never writes a journal: until you supply one, `replay` answers `REVIEW`. When `pageFull` is true there may be more records; continue with `--after` set to `nextAfter`. Supplying `--journal` states that the journal is complete.
+
+## Commands and exit codes
+
+| Command | Result |
+|---|---|
+| `demo repeat`, `demo double` | reconcile the saved project payments with a simulated journal |
+| `replay FILE` | reconcile one JSON packet; provenance is always reported as unverified |
+| `import ACCOUNT FILE [--after C] [--limit N] [--journal J]` | append one Testnet read to a packet |
+| `verify` | re-check the saved project payments on Testnet |
+
+Exit 0: balanced, imported or verified. Exit 1: discrepancy or mismatch. Exit 2: review needed, bad arguments or unreadable input. A `REVIEW` result carries an issue code and no partial balance.
+
+## Packet format
+
+`version: 1`, `network` (passphrase), `account` (receiving G-address), `exports` (each with the same network and account and a `records` array) and `journal` (same scope, `complete: true`, `postings`).
+
+Each record needs a decimal-string `id`, `type: "payment"`, `transaction_successful: true`, `from`, `to`, a 64-character lowercase hex `transaction_hash`, an asset and an `amount`. Each posting needs a unique `postingId`, a string `operationId`, an asset and an `amount`. Identical repeats count once; the same ID with different content needs review.
+
+Amounts are positive decimal strings with at most seven fractional digits, up to 922337203685.4775807, computed as integers. Use `asset_type: "native"` alone for XLM; otherwise `credit_alphanum4` or `credit_alphanum12` with `asset_code` and `asset_issuer`.
+
+## Limits
+
+- Models one full credit per deposit. Split postings, fee deductions and net settlement show up as discrepancies.
+- Only classic `payment` operations. Path payments, account creation and claimable balances are listed as skipped and **not** reconciled, even though they can move funds to an account. A muxed payment makes the whole packet `REVIEW`.
+- `replay` cannot check that a supplied file is complete or authentic. Account addresses are checked for shape only, not checksum.
+- Testnet only for `import` and `verify`. The tool never signs, sends or changes a balance.
+
+## About this build
+
+Built during Stellar Hacks: Full Orbit (open pool, payments tooling), solo with AI assistance. Dated files under `docs/` record an earlier local-only stage; where they disagree with this README, this README is current.
 
 ## License
 
-Private evaluation only. No public distribution license has been selected.
+[MIT](LICENSE)

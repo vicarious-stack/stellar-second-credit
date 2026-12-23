@@ -1,13 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {demo,source} from '../src/demo.mjs';
-test('historical example has independently generated overlapping pages and journal', () => {
-  const a=demo('repeat'), b=demo('double'), r=a.exports[0].records[0];
-  assert.match(source,/^https:\/\/developers\.stellar\.org\//);
-  assert.equal(r.id,'113725249324908545'); assert.equal(r.amount,'0.0380000');
-  assert.equal(r.from,'GBVI7F7QBE3ZEHP7HUAXAEKENITQKCXR5CML5JMOCHJN6EOQXLTSJYJI');
-  assert.equal(r.transaction_hash,'36907ac7f802a079fa1d7e7fddeb31decbed1218b47924243daaa508af8b1bbe');
-  assert.deepEqual(a.exports,b.exports); assert.notEqual(a.exports[0].records[0],a.exports[1].records[0]);
-  assert.equal(a.journal.postings.length,1); assert.equal(b.journal.postings.length,2);
+import {capture, demo} from '../src/demo.mjs';
+
+test('capture holds two overlapping reads of the project payments', () => {
+  const [first, second] = capture.exports.map(e => e.records.map(r => r.id));
+  assert.equal(first.filter(id => second.includes(id)).length, 1);
+  assert.equal(new Set([...first, ...second]).size, 3);
+  assert.ok(capture.exports.flatMap(e => e.records).every(r => r.from === capture.payer && r.to === capture.account));
+  assert.equal(capture.exports[0].skipped[0].type, 'create_account');
+});
+
+test('two payments share a transaction and an amount but not an operation id', () => {
+  const rows = [...new Map(capture.exports.flatMap(e => e.records).map(r => [r.id, r])).values()];
+  const twins = rows.filter(r => r.amount === '10.0000000');
+  assert.equal(twins.length, 2);
+  assert.equal(twins[0].transaction_hash, twins[1].transaction_hash);
+  assert.notEqual(twins[0].id, twins[1].id);
+});
+
+test('double adds exactly one simulated posting and never alters the exports', () => {
+  const a = demo('repeat'), b = demo('double');
+  assert.deepEqual(a.exports, b.exports);
+  assert.equal(a.journal.postings.length, 3);
+  assert.equal(b.journal.postings.length, 4);
   assert.throws(() => demo('something else'));
 });

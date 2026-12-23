@@ -13,3 +13,20 @@
 | KYC, mainnet, real funds, main wallet | C · reserved for human | closing | None | Not required; never performed here | Identity or financial loss | declined |
 
 Demo recording/video is a separate Step 2.5 dependency, not a concierge gate; outside the private amendment. No registration, signed transaction, public repo or submission evidence exists for this build.
+
+## Public campaign · 2026-12-23
+
+Everything above describes the private build of 2026-12-21. On 2026-12-23 the owner approved, for this repository, one Testnet-only burner key, Friendbot funding and Testnet payments, an MIT license, and making the repository public after tests and a secret scan pass. Mainnet, real funds, KYC and any DoraHacks action remain not approved.
+
+| Gate | Tier | Tool | Status and evidence |
+|---|---|---|---|
+| Burner key (Testnet only) | A | Stellar CLI 30.0.1, OS secure store | done: alias `full-orbit-second-credit`, public key `GDQKVOPO47PZAQNRJ64SKD5S5I3SPPRJ3NC3PPNS64OLBJTUWKB5EGCC`. No secret in the repository. |
+| Friendbot funding | A | `stellar keys fund` | done: funded on Testnet |
+| Testnet payments | A | `stellar tx new`, `tx operation add`, `tx sign`, `tx send` | done: create account `b8ebf9fbf09e1b0026d92803dc4695717cc4ad5c9ed18dee6861550e2a2f6eaf`, payment `47ea950f98cc6f1dfe00632da370b3e8780167d8fc08669d282f3767c7f146b3`, two payments `adad646e7256d41e08fc2a6862dd702653fe9ea2a5eb6f86478c0541f48b7519`; re-checked by `node bin/second-credit.mjs verify` |
+| MIT license | A | file | done: `LICENSE` |
+| Tests | A | `node --test tests/*.test.mjs` | done: 15 pass |
+| History scan for secrets and personal data | A | `git log --all -p` pattern scan | done before publishing: no secret keys, tokens, private keys, email addresses or local paths; commit identities are placeholders |
+| Make repository public | A | `gh repo edit` | approved; runs after the push |
+| Demo video | B | none | not made (optional) |
+| DoraHacks sign-in, form, Submit | C | none | not approved; left to the entrant. Draft: [`submission-draft.md`](submission-draft.md) |
+| Mainnet, real funds, KYC | C | none | not approved, not performed |
