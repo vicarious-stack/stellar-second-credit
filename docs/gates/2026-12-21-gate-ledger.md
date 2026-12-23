@@ -26,7 +26,7 @@ Everything above describes the private build of 2026-12-21. On 2026-12-23 the ow
 | MIT license | A | file | done: `LICENSE` |
 | Tests | A | `node --test tests/*.test.mjs` | done: 15 pass |
 | History scan for secrets and personal data | A | `git log --all -p` pattern scan | done before publishing: no secret keys, tokens, private keys, email addresses or local paths; commit identities are placeholders |
-| Make repository public | A | `gh repo edit` | approved; runs after the push |
+| Make repository public | A | `gh repo edit` | done 2026-12-23, on the owner's approval; anonymous clone runs the tests and `verify` |
 | Demo video | B | none | not made (optional) |
 | DoraHacks sign-in, form, Submit | C | none | not approved; left to the entrant. Draft: [`submission-draft.md`](submission-draft.md) |
 | Mainnet, real funds, KYC | C | none | not approved, not performed |
