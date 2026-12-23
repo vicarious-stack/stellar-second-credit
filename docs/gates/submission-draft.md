@@ -44,7 +44,7 @@ Exit code 1 is the expected finding. Re-check the payments with `node bin/second
 Every journal posting is simulated. Only classic payment operations are reconciled; path payments, account creation and claimable balances are listed as skipped, and muxed payments return REVIEW. It assumes one full credit per deposit. Import reads one page at a time, Testnet only.
 
 **Demo video**
-None (optional for this event).
+[Captioned demo video](https://github.com/vicarious-stack/stellar-second-credit/releases/tag/demo-walkthrough)
 
 **Before filing, the entrant confirms**
 Eligibility under the official rules, the team and payee details, and the live DoraHacks deadline (captured as 2026-12-29 20:00 UTC).

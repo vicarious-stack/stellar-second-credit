@@ -4,6 +4,8 @@ Was a Stellar deposit seen twice, or credited twice? Compare payment records wit
 
 A restarted import can read the same payment again without changing a customer's balance. It can also post that payment twice. Second Credit keeps those apart: it counts each on-chain operation once, then checks that your journal holds exactly one full posting for it, and reports any excess or shortfall per asset with the posting IDs.
 
+[Watch the demo video](https://github.com/vicarious-stack/stellar-second-credit/releases/tag/demo-walkthrough) (2:00, captioned MP4).
+
 ## Who it is for
 
 Operators and developers who credit customers for incoming classic Stellar payments and keep their own journal of those credits.
